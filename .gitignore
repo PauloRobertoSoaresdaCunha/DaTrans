@@ -1,0 +1,8 @@
+SINAN 2015-2024/
+*.csv
+*.dbc
+*.dbf
+catboost_info/
+__pycache__/
+*.pyc
+.vscode/

@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#cd0059"
+backgroundColor = "#d7d5d5"           
+secondaryBackgroundColor = "#ffffff"  # Cor de fundo de widgets (inputs, selectbox, etc.)
+textColor = "#000000"                
+borderColor = "#ff006e"
+font = "sans serif"
+
+[theme.sidebar]
+primaryColor = "#ff006e"
+backgroundColor = "#aeaeae"           # Cor de fundo exclusiva da barra lateral (sidebar)
+secondaryBackgroundColor = "#ffffff"  # Cor de fundo dos widgets dentro da sidebar
+borderColor = "#ff006e"
