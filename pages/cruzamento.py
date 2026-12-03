@@ -1,12 +1,11 @@
 import math
 import pandas as pd
-import numpy as np
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from load_data import load_data
-from sd import side
+from src.database.load_data import load_data
+from src.ui.sd import side
 
 st.set_page_config(page_title="Data_Trans_MA",
                    page_icon="🏳️‍⚧️",
@@ -52,28 +51,6 @@ formato = st.segmented_control(
     width = 'stretch',
     default='abs'
 )
-
-# col1, col2 = st.columns((2))
-# with col1:
-#     opt1 = st.selectbox('Qual a opção 1?',
-#                         options=filtered_df.columns[1:],
-#                         width='stretch',
-#                         index=list(filtered_df.columns[1:]).index('IDENT_GEN'),
-#                         placeholder='Aguardando seleção...')
-
-# if opt1:
-#     options = list(filtered_df.columns[1:])
-#     options.remove(opt1)
-# else:
-#     options = list(filtered_df.columns[1:])
-
-# with col2:
-#     opt2 = st.selectbox('Qual a opção 2?',
-#                         options=options,
-#                         width='stretch',
-#                         # index=list(db.columns[1:]).index(opt1),
-#                         index=None,# list(filtered_df.columns[1:]).index('CS_RACA'),
-#                         placeholder='Aguardando seleção...')
 
 if formato == 'abs' or formato == 'porc':
     t1, t2 = st.columns((2))
@@ -127,9 +104,6 @@ if opt1:
                         x = opt1,
                         y ='count',
                         color = opt1,
-                        # barmode='group',
-                        # text=''
-                        # labels = {'CS_RACA': 'Etnia', 'count': 'nᵒ de casos'},
                         hover_name=opt1,
                         hover_data={opt1: False},
                         template = 'seaborn')
@@ -142,15 +116,12 @@ if opt1:
             titulo = f'{opt1} por {opt2}'
             if opt1_filtro:
                 gp = gp[gp[opt1].isin(opt1_filtro)]
-            print(gp)
 
             fig = px.bar(gp,
                         x = opt1,
                         y ='count',
                         color = opt2,
                         barmode='group',
-                        # text=''
-                        # labels = {'CS_RACA': 'Etnia', 'count': 'nᵒ de casos'},
                         hover_name=opt1,
                         hover_data={opt1: False},
                         template = 'seaborn')
@@ -173,7 +144,21 @@ if opt1:
                             font=dict(size=11),
                             entrywidth=100,
                             entrywidthmode='pixels'                
-                                      ))
+                        ),
+                        margin=dict(b=100)
+                        )
+        fig.add_annotation(text="Fonte: SINAN/DATASUS • Unidade: VIOLBR (2015-2025)",
+                           xref="paper", yref="paper",
+                           x=0, y=-0.22, 
+                           showarrow=False,
+                           xanchor="left",
+                           yanchor="top",
+                           font=dict(
+                                size=12,
+                                color="#666666"
+                           )
+        )
+
         with st.container(border=True):
             col_left, col_center, col_right = st.columns((0.5, 9, 0.5))
             with col_center:
@@ -182,7 +167,6 @@ if opt1:
     if formato == 'porc':
         if opt1 and not opt2:
             gp2 = filtered_df.groupby(by=[opt1], as_index=False)[opt1].value_counts()
-            # print(gp2)
             fig = px.pie(gp2, values='count', names=opt1, template='plotly_dark')
             fig.update_traces(text=gp2[opt1], textposition='inside')
             fig.update_layout(title=dict(
@@ -198,7 +182,18 @@ if opt1:
                                   xanchor="center",
                                   x=0.5                 
                               ),
-                              margin=dict( t=60, b=30, l=20, r=20))
+                              margin=dict( t=60, b=100, l=20, r=20))
+            fig.add_annotation(text="Fonte: SINAN/DATASUS • Unidade: VIOLBR (2015-2025)",
+                               xref="paper", yref="paper",
+                               x=0, y=-0.22, 
+                               showarrow=False,
+                               xanchor="left",
+                               yanchor="top",
+                               font=dict(
+                                   size=12,
+                                   color="#666666"
+                               )
+            )
             with st.container(border=True):
                 col_left, col_center, col_right = st.columns((0.5, 9, 0.5))
                 with col_center:
@@ -214,7 +209,6 @@ if opt1:
 
             n_cols = min(len(list(pd.unique(gp[opt1]))), 3)
             n_rows=math.ceil(len(list(pd.unique(gp[opt1])))/n_cols)
-            # print(f'-------------{n_cols}, {n_rows}')
 
             fig = make_subplots(rows=n_rows, cols=n_cols, 
                                 subplot_titles= [f'<b>{i}</b>' for i in list(pd.unique(gp[opt1]))], 
@@ -224,7 +218,7 @@ if opt1:
                 col = (idx % n_cols) + 1
                 filtro = gp[gp[opt1] == i]
                 fig.add_trace(go.Pie(labels=filtro[opt2], values=filtro['count'], name=i),
-                            row, col)
+                              row, col)
 
             fig.update_traces(hole=.4, hoverinfo="label")
             fig.update_layout(
@@ -243,7 +237,19 @@ if opt1:
                             xanchor="center",
                             x=0.5                 
                         ),
-                margin=dict(l=40, r=40, t=60, b=100)
+                margin=dict(l=40, r=40, t=60, b=120)
+            )
+            fig.add_annotation(
+                text="Fonte: SINAN/DATASUS • Unidade: VIOLBR (2015-2025)",
+                xref="paper", yref="paper",
+                x=0, y=-0.3, 
+                showarrow=False,
+                xanchor="left",
+                yanchor="top",
+                font=dict(
+                    size=12,
+                    color="#666666"
+                )
             )
             with st.container(border=True):
                 col_left, col_center, col_right = st.columns((0.5, 9, 0.5))
@@ -258,21 +264,32 @@ if opt1:
                     gp = gp.groupby(by=['DT_NOTIFIC'], as_index=False)['count'].sum()
 
         if option_tempo == 'Dia':
-            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.day.sort_index()# .dt.day.value_counts().sort_index()
+            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.day.sort_index()
             gp = gp.groupby(by='DT_NOTIFIC', as_index=False)['count'].sum()
         elif option_tempo == 'Mês':
-            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.month# .sort_values().map(ordem_meses)
+            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.month
             gp = gp.groupby(by='DT_NOTIFIC', as_index=False)['count'].sum()
             gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].map(ordem_meses)
         else:
-            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.year# .value_counts().sort_index()
+            gp['DT_NOTIFIC'] = gp['DT_NOTIFIC'].dt.year
             gp = gp.groupby(by='DT_NOTIFIC', as_index=False)['count'].sum()
             option_tempo = 'Ano'
         pd.set_option('display.max_rows', None)
-        print(f'---------------------{gp}')
-
-        fig2 = px.line(gp, x = 'DT_NOTIFIC', y = 'count', 
-                    # hover_name=local, hover_data={local:False},
-                    markers=True, labels = {'DT_NOTIFIC': option_tempo, 'count': 'Quantidade de notificações'}, height = 500, width = 1000, template = 'gridon')
-        st.plotly_chart(fig2, width='stretch') 
-print(formato)
+    
+        fig = px.line(gp, x = 'DT_NOTIFIC', y = 'count', 
+                       markers=True, labels = {'DT_NOTIFIC': option_tempo, 'count': 'Quantidade de notificações'}, 
+                       height = 500, width = 1000, template = 'gridon')
+        fig.update_layout(margin=dict(b=100))
+        fig.add_annotation(
+            text="Fonte: SINAN/DATASUS • Unidade: VIOLBR (2015-2025)",
+            xref="paper", yref="paper",
+            x=0, y=-0.22, 
+            showarrow=False,
+            xanchor="left",
+            yanchor="top",
+            font=dict(
+                size=12,
+                color="#666666"
+            )
+        )
+        st.plotly_chart(fig, width='stretch') 

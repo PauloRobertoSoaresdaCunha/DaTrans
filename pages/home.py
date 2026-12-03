@@ -3,8 +3,8 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 import warnings
-from load_data import load_data, load_data_prev, load_data_num
-from sd import side
+from src.database.load_data import load_data, load_data_prev, load_data_num
+from src.ui.sd import side
 warnings.filterwarnings('ignore')
 
 st.set_page_config(page_title="Data_Trans_MA",
@@ -33,7 +33,7 @@ st.set_page_config(page_title="Data_Trans_MA",
 #         font-size: 3rem;
 #         font-weight: bold;
 #     ">
-#         Data Trans MA
+#         DaTrans
 #     </h1>
 #     <style>
 #              div.block-container{padding-top:3.5rem;}
@@ -147,7 +147,7 @@ pd.reset_option('display.max_rows')
 
 # st.title('', help='OIE')
 
-st.logo('C:/Users/paulo/Downloads/teste/bandeira.png')
+st.logo('C:/Users/paulo/Downloads/DaTrans/assets/bandeira.png')
 
 # with st.sidebar:
 #     selection = option_menu(

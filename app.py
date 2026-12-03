@@ -6,7 +6,6 @@ mapa_page = st.Page("pages/mapa.py", title="Mapa", icon=":material/map_search:")
 cruzamento_page = st.Page("pages/cruzamento.py", title="Cruzamento", icon=":material/compare_arrows:")
 prevision_page = st.Page("pages/prevision.py", title="Previsão", icon=":material/table_eye:")
 
-# page = st.navigation([home_page, comparasion_page, mapa_page, cruzamento_page, prevision_page])
 page = st.navigation([home_page, mapa_page, cruzamento_page, comparasion_page, prevision_page])
 
 st.markdown(
@@ -59,8 +58,9 @@ with st.sidebar.expander('O que é essa seção?'):
         st.page_link("pages/prevision.py", label="Previsão", icon=":material/table_eye:")
         st.write('Bem-vindo à seção de Previsão!')
         st.write(
-                "Selecione duas variáveis de sua escolha para gerar gráficos dinâmicos e"
-                " analisar a relação entre diferentes informações."
+                "Aplique modelos de aprendizado de máquina para prever ocorrências discretas "
+                "ou valores contínuos e explore estatísticas descritivas, medidas de desigualdade "
+                "e correlações nos dados do SINAN."
             )
 
 page.run()

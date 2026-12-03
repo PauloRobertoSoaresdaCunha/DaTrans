@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 import json
 
 def preprocessing(db):
@@ -22,7 +21,6 @@ def preprocessing(db):
     # Removendo todas as colunas com presença de 90% ou mais de dados faltantes
     for i in list(db.columns):
         if db[i].isna().sum() >= 0.9*db.shape[0]:
-            print(i)
             db = db.drop(columns=[i])
     
     # Retirando colunas onde 90% ou mais dos dados são iguais
@@ -157,36 +155,27 @@ def preprocessing(db):
     if 'index' in db.columns:
         db = db.drop(columns=['index'])
 
-    # print(db['DT_NOTIFIC'])
-
     # Convertendo os valores numéricos de ID_OCUPA_N para os seus nomes
     dict_ID_OCUPA_N = {}
-    with open('C:/Users/paulo/Downloads/teste/CBO2002 - Ocupacao.json', 'r') as file:
+    with open('C:/Users/paulo/Downloads/DaTrans/data/json/CBO2002 - Ocupacao.json', 'r') as file:
         data = json.load(file)
         for i in range(len(data)):
              dict_ID_OCUPA_N[f'{data[i]['code']}.0'] = data[i]['name']
     db['ID_OCUPA_N'] = db['ID_OCUPA_N'].astype(str).map(dict_ID_OCUPA_N)
-    # db = db.drop(columns=['SG_UF', 'SG_UF_OCOR'])
-    #print(dict_ID_OCUPA_N)
     print(f'ID_OCUPA_N: {db['ID_OCUPA_N']}')
-    # print(f'ID_OCUPA_N_teste: {db['ID_OCUPA_N_teste'].isna().sum().sum()}')
-
-    # print(db['SG_UF_NOT'])
-    # print(pd.unique(db['SG_UF_NOT']))
 
     # Convertendo os valores de DT_NOTIFIC para o formato dateTime e
     # retirando as outras colunas contendo datas
     db['DT_NOTIFIC'] = (db['DT_NOTIFIC'].astype(str).str[6:8] + '/' +
                         db['DT_NOTIFIC'].astype(str).str[4:6] + '/' +
                         db['NU_ANO'].astype('Int64').astype(str))
-    # db.insert(0, 'NU_DATA', valores_data)
     db['DT_NOTIFIC'] = pd.to_datetime(db['DT_NOTIFIC'], format='%d/%m/%Y', errors='coerce') 
     db = db.drop(columns=['SEM_NOT', 'DT_OCOR', 'SEM_PRI', 'DT_DIGITA', 'DT_ENCERRA'])
 
     # Convertendo os valores numéricos de SG_UF_NOT para os seus nomes
     # e retirando as colunas 'SG_UF' e 'SG_UF_OCOR' por serem, em sua maioria
     # repetições de SG_UF_NOT
-    with open('C:/Users/paulo/Downloads/teste/estados.json', 'r') as file:
+    with open('C:/Users/paulo/Downloads/DaTrans/data/json/estados.json', 'r') as file:
         data = json.load(file)
         for i in data:
             data[i] = data[i]['sigla']
@@ -194,16 +183,12 @@ def preprocessing(db):
     db = db.drop(columns=['SG_UF', 'SG_UF_OCOR'])
     print(data)
 
-    # print(data)
-    # print(db['SG_UF_NOT'])
-    # print(pd.unique(db['SG_UF_NOT']))
-
     # Convertendo os valores numéricos de ID_MUNICIP para os seus nomes
     # e retirando a coluna 'ID_MN_RESI'  por ser, em sua maioria,
     # repetições de ID_MUNICIP
     new_dict = {}
     new_dict_num = {}
-    with open('C:/Users/paulo/Downloads/teste/municipios.json', 'r', encoding='utf-8') as file:
+    with open('C:/Users/paulo/Downloads/DaTrans/data/json/municipios.json', 'r', encoding='utf-8') as file:
         data = json.load(file)
     for i in range(len(data['data'])):
         new_dict[str(data['data'][i]['Codigo'])[:-1]] = data['data'][i]['Nome']
@@ -222,9 +207,6 @@ def preprocessing(db):
     db['REGIAO'] = db['SG_UF_NOT'].astype(str).map(dict_regiao)
     
     return db
-
-# X = pd.read_csv('C:/Users/paulo/Downloads/teste/SINAN 2015-2024/Dados_csv/VIOLBR15.csv', encoding='iso-8859-1')
-# preprocessing(X)
 
 def preprocessing_num(db):
     print(db.shape)

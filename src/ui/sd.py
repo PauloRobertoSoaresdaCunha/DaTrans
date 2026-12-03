@@ -1,10 +1,7 @@
 import pandas as pd
 import streamlit as st
-import plotly.express as px
-import plotly.graph_objects as go
 import warnings
-from preprocessing import preprocessing
-from load_data import load_data
+from src.database.load_data import load_data
 warnings.filterwarnings('ignore')
 
 def side(db, tempo=True, reg=True, est=True, cid=True):

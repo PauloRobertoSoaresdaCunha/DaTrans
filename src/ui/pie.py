@@ -40,26 +40,17 @@ def pie_tipo(db, tipo):
     for i in tipo:
         a = db.groupby(by=['NU_ANO'], as_index=False)[i].value_counts()
         a = a[a[i] == 'Sim'].reset_index(drop=True).copy()
-        # print(f'1-------------------->{a}')
-        # if i == 'VIOL_LEGAL':
-        #     print(a)
+
         for j in range(db['NU_ANO'].min(), db['NU_ANO'].max()+1):
-            # print(f'{i} : {j}')
             if j not in pd.unique(a['NU_ANO']):
-                # print(len(a))
                 a.loc[len(a)] = [j, 'Sim', 0]
-                # print(f'{j} : {a}')
-                # print(f'{i} {j} : ADICIONOU')
+
         a = a.sort_values(by='NU_ANO')
-        # print(f'-------------------->{a}')
+
         if i == tipo[0]:
             teste['ano'] = a['NU_ANO'].values
         teste[i] = a['count'].astype(int).values
 
-    print(teste)
-
-    #  print(teste)
-    #  print(teste.iloc[:, 1:].sum(axis=0).index)
     with st.expander(texto):
         fig = px.pie(teste, values=teste.iloc[:, 1:].sum(axis=0), names=teste.iloc[:, 1:].sum(axis=0).index, template='plotly_dark')
         fig.update_layout(showlegend=False)

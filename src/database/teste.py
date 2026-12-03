@@ -26,7 +26,7 @@ def ler_arquivos_csv(diretorio):
         
     
 
-files_path = 'C:/Users/paulo/Downloads/SINAN 2015-2024/Dados_csv'
+files_path = 'C:/Users/paulo/Downloads/DaTrans/data/SINAN 2015-2024/csv'
 
 # print(os.listdir('C:/Users/paulo/Downloads/SINAN 2015-2024/Dados_csv'))
 db_total = ler_arquivos_csv(files_path)
